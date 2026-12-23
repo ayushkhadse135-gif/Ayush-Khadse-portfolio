@@ -701,16 +701,7 @@ footer {
 
 @media screen and (max-width: 768px) {
 
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
+    
 
     .hero {
         flex-direction: column-reverse;
@@ -773,13 +764,7 @@ footer {
         font-size: 23px;
     }
 
-    .nav-links {
-        gap: 13px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
+    
 
     .hero {
         padding: 50px 18px;

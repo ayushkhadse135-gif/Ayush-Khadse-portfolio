@@ -102,3 +102,93 @@ filterButtons.forEach(button => {
         button.classList.add("active");
     });
 });
+
+// GitHub username
+const githubUsername = "ayushkhadse135-gif";
+
+// GitHub API URL
+const githubApiUrl = `https://api.github.com/users/${githubUsername}/repos`;
+
+// Function to fetch GitHub repositories
+async function loadRepos() {
+
+    const reposContainer = document.querySelector("#repos-container");
+
+    try {
+        const response = await fetch(githubApiUrl);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch repositories");
+        }
+
+        const repos = await response.json();
+
+        // Sort repositories by latest update
+repos.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
+// Display repository cards
+reposContainer.innerHTML = repos.map(repo => `
+    <div class="repo-card">
+
+        <h3>${repo.name}</h3>
+
+        <p>${repo.description || "No description available."}</p>
+
+        <div class="repo-details">
+            <span>💻 ${repo.language || "Not specified"}</span>
+            <span>⭐ ${repo.stargazers_count}</span>
+        </div>
+
+        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">
+            View Repository →
+        </a>
+
+    </div>
+`).join("");
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        reposContainer.innerHTML =
+            "<p>Unable to load repositories. Please try again later.</p>";
+    }
+}
+
+// Call the function
+loadRepos();
+
+
+
+
+// THEME TOGGLE FUNCTIONALITY
+
+const themeToggle = document.querySelector("#theme-toggle");
+const body = document.body;
+
+// Check previously saved theme
+const savedTheme = localStorage.getItem("theme");
+
+// Apply saved theme when page loads
+if (savedTheme === "light") {
+    body.classList.add("light");
+    themeToggle.textContent = "🌙 Dark Mode";
+} else {
+    body.classList.remove("light");
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Switch theme when button is clicked
+themeToggle.addEventListener("click", () => {
+
+    body.classList.toggle("light");
+
+    if (body.classList.contains("light")) {
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "🌙 Dark Mode";
+    } else {
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+
+});

@@ -1291,3 +1291,20 @@ body.light .theme-toggle {
         content: "🌙";
     }
 }
+
+
+/* Fix mobile navbar visibility in Light Mode */
+@media (max-width: 768px) {
+
+    body.light .nav-links {
+        background-color: #111c32 !important;
+    }
+
+    body.light .nav-links a {
+        color: #ffffff !important;
+    }
+
+    body.light .nav-links a:hover {
+        color: #a78bfa !important;
+    }
+}

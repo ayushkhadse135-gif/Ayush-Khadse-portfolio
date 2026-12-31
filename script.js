@@ -192,3 +192,69 @@ themeToggle.addEventListener("click", () => {
     }
 
 });
+
+
+
+// CONTACT FORM VALIDATION
+
+const contactForm = document.querySelector("#contact-form");
+
+contactForm.addEventListener("submit", function (event) {
+
+    // Prevent page refresh
+    event.preventDefault();
+
+    // Get input values
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
+    const message = document.querySelector("#message").value.trim();
+
+    // Get error message elements
+    const nameError = document.querySelector("#name-error");
+    const emailError = document.querySelector("#email-error");
+    const messageError = document.querySelector("#message-error");
+
+    // Clear previous errors
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
+
+    document.querySelector("#form-success").textContent = "";
+
+    let isValid = true;
+
+    // Name validation
+    if (name === "") {
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+    }
+
+    // Email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        emailError.textContent = "Please enter your email.";
+        isValid = false;
+    } else if (!emailPattern.test(email)) {
+        emailError.textContent = "Please enter a valid email address.";
+        isValid = false;
+    }
+
+    // Message validation
+    if (message === "") {
+        messageError.textContent = "Please enter your message.";
+        isValid = false;
+    } else if (message.length < 20) {
+        messageError.textContent = "Message must be at least 20 characters.";
+        isValid = false;
+    }
+
+    // If form is valid
+    if (isValid) {
+        document.querySelector("#form-success").textContent =
+            "Thank you! Your message has been submitted successfully.";
+
+        contactForm.reset();
+    }
+
+});

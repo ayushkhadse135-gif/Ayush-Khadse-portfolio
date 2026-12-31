@@ -2,7 +2,11 @@
 
 A responsive personal portfolio website showcasing my introduction, technical skills, projects, and experience with frontend and backend development.
 
-🌐 **Live Portfolio:** https://ayushkhadse135-gif.github.io/Ayush-Khadse-portfolio/
+🌐 **Live Portfolio:**  
+https://ayushkhadse135-gif.github.io/Ayush-Khadse-portfolio/
+
+⚙️ **Live Backend:**  
+https://ayush-portfolio-backend-5yuy.onrender.com/
 
 ## 👨‍💻 About Me
 
@@ -27,7 +31,7 @@ I enjoy building responsive web applications, learning new technologies, and sol
 - Express.js server and REST API.
 - Contact form API using POST requests.
 - Server-side input validation.
-- Nodemailer integration with Gmail.
+- Resend integration for email delivery.
 - Email notifications delivered to my inbox.
 - Environment variables managed using dotenv.
 - CORS configuration for frontend-backend communication.
@@ -46,15 +50,19 @@ I enjoy building responsive web applications, learning new technologies, and sol
 **Backend**
 - Node.js
 - Express.js
-- Nodemailer
+- Resend
 - dotenv
 - CORS
+- REST API
+- JSON
 
-**Tools**
+**Tools & Deployment**
 - Visual Studio Code
 - Git and GitHub
+- npm
 - Postman
 - GitHub Pages
+- Render
 
 ## 📂 Project Structure
 
@@ -62,11 +70,9 @@ I enjoy building responsive web applications, learning new technologies, and sol
 week_01/
 │
 ├── backend/
-│   ├── node_modules/
 │   ├── server.js
 │   ├── package.json
-│   ├── package-lock.json
-│   └── .env
+│   └── package-lock.json
 │
 ├── images/
 │   ├── focustube.webp
@@ -82,7 +88,7 @@ week_01/
 └── .gitignore
 ```
 
-**Note:** The actual `.env` file and `node_modules` folder are excluded from GitHub using `.gitignore`.
+**Note:** The `.env` file and `node_modules` folder are excluded from GitHub using `.gitignore`.
 
 ## 📸 Portfolio Screenshot
 
@@ -116,22 +122,22 @@ Create a `.env` file inside the backend folder:
 
 ```env
 PORT=5000
-EMAIL_USER=your_gmail@gmail.com
-EMAIL_PASS=your_gmail_app_password
-RECEIVER_EMAIL=your_gmail@gmail.com
+RESEND_API_KEY=your_resend_api_key
+RECEIVER_EMAIL=your_email@gmail.com
+EMAIL_USER=your_email@gmail.com
 ```
 
-Replace the placeholders with your own Gmail configuration.
+Replace the placeholders with your own configuration.
 
-**Security:** Never upload your `.env` file or Gmail App Password to GitHub.
+**Security:** Never upload your `.env` file or API key to GitHub.
 
 ### 5. Start the backend server
 
 ```bash
-node server.js
+npm start
 ```
 
-The backend will run at:
+The backend will run locally at:
 
 ```text
 http://localhost:5000
@@ -142,4 +148,51 @@ http://localhost:5000
 The backend provides an API endpoint for receiving contact form submissions.
 
 | Method | Endpoint | Description |
-|---|---|
+|---|---|---|
+| POST | `/api/contact` | Receives contact form data and sends an email |
+
+### Sample Request
+
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "message": "Hello! I would like to know more about your projects."
+}
+```
+
+### Successful Response
+
+```json
+{
+  "success": true,
+  "message": "Your message has been sent successfully!"
+}
+```
+
+## 🌐 Deployment
+
+- **Frontend:** Hosted on GitHub Pages.
+- **Backend:** Hosted on Render.
+- **Email Service:** Resend.
+
+The frontend communicates with the deployed Express.js backend using the Fetch API. The backend processes the submitted information and uses Resend to deliver email notifications.
+
+## 📚 What I Learned
+
+- Building responsive websites using HTML and CSS.
+- Implementing interactive features using JavaScript.
+- Fetching public repository data using the GitHub API.
+- Understanding frontend-backend communication.
+- Creating REST APIs using Node.js and Express.js.
+- Integrating an external email service using Resend.
+- Managing environment variables and protecting API keys.
+- Testing APIs using Postman.
+- Deploying a backend application using Render.
+
+## 👨‍💻 Author
+
+**Ayush Khadse**
+
+- GitHub: https://github.com/ayushkhadse135-gif/
+- LinkedIn: https://www.linkedin.com/in/ayush-khadse-7a611a344/

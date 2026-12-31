@@ -1,99 +1,145 @@
-# 🌐 Personal Portfolio Website
+# Ayush Khadse | Personal Portfolio
 
-**Live Website:** [View My Portfolio](https://ayushkhadse135-gif.github.io/Ayush-Khadse-portfolio/)
+A responsive personal portfolio website showcasing my introduction, technical skills, projects, and experience with frontend and backend development.
 
-A modern, responsive personal portfolio website built using HTML5, CSS3, and JavaScript to showcase my profile, technical skills, projects, GitHub repositories, and contact information.
+🌐 **Live Portfolio:** https://ayushkhadse135-gif.github.io/Ayush-Khadse-portfolio/
 
 ## 👨‍💻 About Me
 
-Hi! I'm Ayush Khadse, a Third-Year Computer Engineering student.
+I'm Ayush Khadse, a Third Year Computer Engineering student interested in Full Stack Development, Data Structures, and Artificial Intelligence.
 
-I am interested in Full Stack Development, Data Structures and Algorithms, and Artificial Intelligence. I enjoy building responsive web applications, solving programming problems, and exploring new technologies.
+I enjoy building responsive web applications, learning new technologies, and solving real-world problems through code.
 
-## ✨ Features
+## 🚀 Features
 
-- Modern dark-themed user interface.
-- Responsive navigation bar.
-- Mobile hamburger menu with toggle functionality.
-- Personal introduction and profile photo.
-- About Me section.
-- Technical Skills section.
-- Dynamic project cards generated using JavaScript.
-- Project filtering by technology (All, HTML/CSS, JavaScript).
-- Live GitHub repository integration using GitHub REST API.
-- Dynamic display of public repositories.
-- Repository information including name, description, programming language, and stars.
-- Loading and error handling for GitHub API requests.
-- Dark Mode and Light Mode toggle.
-- Saves theme preference using localStorage.
-- Interactive cards with hover effects.
-- Contact form with Name, Email, and Message fields.
-- Client-side form validation using JavaScript.
-- Helpful error messages for invalid form fields.
-- Success message after valid form submission.
-- Accessible form labels and keyboard navigation.
-- Visible keyboard focus indicators.
-- Smooth scrolling and animations.
-- Responsive layout for desktop, tablet, and mobile devices.
+### Frontend
+- Responsive design for desktop, tablet, and mobile.
+- Dark and light mode with saved theme preference.
+- Mobile-friendly hamburger navigation.
+- Dynamic project cards using JavaScript.
+- Project filtering by technology.
+- GitHub API integration to display public repositories.
+- Contact form with client-side validation.
+- Accessible keyboard navigation and visible focus indicators.
 
-## 🛠️ Technologies Used
+### Backend
+- Node.js backend runtime.
+- Express.js server and REST API.
+- Contact form API using POST requests.
+- Server-side input validation.
+- Nodemailer integration with Gmail.
+- Email notifications delivered to my inbox.
+- Environment variables managed using dotenv.
+- CORS configuration for frontend-backend communication.
+- Error handling for failed requests.
 
-- **HTML5** – Website structure and semantic elements.
-- **CSS3** – Styling, layouts, animations, and responsive design.
-- **JavaScript** – Dynamic content, project filtering, form validation, API integration, and theme switching.
-- **Fetch API** – Fetching public GitHub repositories.
-- **Async/Await** – Handling asynchronous API requests.
-- **GitHub REST API** – Retrieving public repository information.
-- **LocalStorage** – Saving visitor theme preferences.
-- **Git & GitHub** – Version control and project hosting.
-- **GitHub Pages** – Website deployment.
+## 🛠️ Tech Stack
+
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Fetch API
+- LocalStorage
+- GitHub REST API
+
+**Backend**
+- Node.js
+- Express.js
+- Nodemailer
+- dotenv
+- CORS
+
+**Tools**
+- Visual Studio Code
+- Git and GitHub
+- Postman
+- GitHub Pages
 
 ## 📂 Project Structure
 
 ```text
 week_01/
 │
+├── backend/
+│   ├── node_modules/
+│   ├── server.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── .env
+│
+├── images/
+│   ├── focustube.webp
+│   ├── portfolio.webp
+│   ├── profile.webp
+│   ├── todo-app.webp
+│   └── portfolio-screenshot.png
+│
 ├── index.html
 ├── style.css
 ├── script.js
 ├── README.md
-│
-└── images/
-    ├── profile.webp
-    ├── portfolio.webp
-    ├── todo-app.webp
-    ├── focustube.webp
-    └── portfolio-screenshot.png
+└── .gitignore
 ```
+
+**Note:** The actual `.env` file and `node_modules` folder are excluded from GitHub using `.gitignore`.
 
 ## 📸 Portfolio Screenshot
 
-Here is a preview of my personal portfolio website:
-
 ![Ayush's Personal Portfolio](images/portfolio-screenshot.png)
 
-## 📱 Responsive Design
+## ⚙️ Backend Setup
 
-The website is designed to work across different screen sizes.
+Follow these steps to run the backend locally.
 
-- **Desktop:** Horizontal navigation and project cards in rows.
-- **Tablet:** Adaptive layouts and spacing.
-- **Mobile:** Hamburger navigation, compact theme toggle, and vertically stacked project cards.
+### 1. Clone the repository
 
-## ⚡ JavaScript Functionality
+```bash
+git clone https://github.com/ayushkhadse135-gif/Ayush-Khadse-portfolio.git
+```
 
-### 1. Project Section
+### 2. Navigate to the backend folder
 
-- Generates project cards dynamically from a JavaScript array.
-- Filters projects based on selected technologies.
-- Highlights the currently selected filter.
-- Provides interactive project links.
+```bash
+cd Ayush-Khadse-portfolio/backend
+```
 
-### 2. GitHub Repository Integration
+### 3. Install dependencies
 
-- Fetches public repositories using the GitHub REST API.
-- Displays repository names, descriptions, programming languages, and star counts.
-- Sorts repositories by their latest update.
-- Displays loading and error messages.
+```bash
+npm install
+```
 
-### 3. Theme
+### 4. Configure environment variables
+
+Create a `.env` file inside the backend folder:
+
+```env
+PORT=5000
+EMAIL_USER=your_gmail@gmail.com
+EMAIL_PASS=your_gmail_app_password
+RECEIVER_EMAIL=your_gmail@gmail.com
+```
+
+Replace the placeholders with your own Gmail configuration.
+
+**Security:** Never upload your `.env` file or Gmail App Password to GitHub.
+
+### 5. Start the backend server
+
+```bash
+node server.js
+```
+
+The backend will run at:
+
+```text
+http://localhost:5000
+```
+
+## 📬 Contact Form API
+
+The backend provides an API endpoint for receiving contact form submissions.
+
+| Method | Endpoint | Description |
+|---|---|

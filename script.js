@@ -195,41 +195,36 @@ themeToggle.addEventListener("click", () => {
 
 
 
+
+
 // CONTACT FORM VALIDATION
 
 const contactForm = document.querySelector("#contact-form");
 
-contactForm.addEventListener("submit", function (event) {
-
-    // Prevent page refresh
+contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    // Get input values
     const name = document.querySelector("#name").value.trim();
     const email = document.querySelector("#email").value.trim();
     const message = document.querySelector("#message").value.trim();
 
-    // Get error message elements
     const nameError = document.querySelector("#name-error");
     const emailError = document.querySelector("#email-error");
     const messageError = document.querySelector("#message-error");
+    const successMessage = document.querySelector("#form-success");
 
-    // Clear previous errors
     nameError.textContent = "";
     emailError.textContent = "";
     messageError.textContent = "";
-
-    document.querySelector("#form-success").textContent = "";
+    successMessage.textContent = "";
 
     let isValid = true;
 
-    // Name validation
     if (name === "") {
         nameError.textContent = "Please enter your name.";
         isValid = false;
     }
 
-    // Email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (email === "") {
@@ -240,7 +235,6 @@ contactForm.addEventListener("submit", function (event) {
         isValid = false;
     }
 
-    // Message validation
     if (message === "") {
         messageError.textContent = "Please enter your message.";
         isValid = false;
@@ -249,12 +243,34 @@ contactForm.addEventListener("submit", function (event) {
         isValid = false;
     }
 
-    // If form is valid
-    if (isValid) {
-        document.querySelector("#form-success").textContent =
-            "Thank you! Your message has been submitted successfully.";
+    if (!isValid) return;
 
-        contactForm.reset();
+    try {
+        const response = await fetch("http://localhost:5000/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                message: message
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            successMessage.textContent = result.message;
+            contactForm.reset();
+        } else {
+            successMessage.textContent = result.message || "Something went wrong.";
+        }
+
+    } catch (error) {
+        console.error("Contact form error:", error);
+
+        successMessage.textContent =
+            "Unable to connect to the server. Please try again later.";
     }
-
 });

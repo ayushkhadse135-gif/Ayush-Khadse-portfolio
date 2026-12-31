@@ -1,12 +1,13 @@
 const express = require("express");
 const cors = require("cors");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 require("dotenv").config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+const resend = new Resend(process.env.RESEND_API_KEY);
+
 app.use(cors({
     origin: [
         "http://localhost:3000",
@@ -17,28 +18,11 @@ app.use(cors({
 
 app.use(express.json());
 
-// Gmail transporter
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
-transporter.verify((error, success) => {
-    if (error) {
-        console.log("Gmail connection failed:", error.message);
-    } else {
-        console.log("Gmail server is ready to send emails!");
-    }
-});
-
 // Contact form API
 app.post("/api/contact", async (req, res) => {
     try {
         const { name, email, message } = req.body;
 
-        // Validate input
         if (!name || !email || !message) {
             return res.status(400).json({
                 success: false,
@@ -62,10 +46,9 @@ app.post("/api/contact", async (req, res) => {
             });
         }
 
-        // Send email
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: process.env.RECEIVER_EMAIL,
+        const { data, error } = await resend.emails.send({
+            from: "onboarding@resend.dev",
+            to: [process.env.RECEIVER_EMAIL],
             replyTo: email,
             subject: `Portfolio Contact: ${name}`,
             text: `
@@ -77,27 +60,36 @@ ${message}
             `
         });
 
+        if (error) {
+            console.error("Resend error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to send your message. Please try again."
+            });
+        }
+
+        console.log("Email sent:", data.id);
+
         res.status(200).json({
             success: true,
             message: "Your message has been sent successfully!"
         });
 
     } catch (error) {
-        console.error("Email error:", error);
+        console.error("Server error:", error);
 
         res.status(500).json({
             success: false,
-            message: "Unable to send your message. Please try again later."
+            message: "Something went wrong. Please try again later."
         });
     }
 });
 
-// Test route
 app.get("/", (req, res) => {
     res.send("Portfolio backend is running!");
 });
 
-// Start server
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });

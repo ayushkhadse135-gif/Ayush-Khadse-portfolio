@@ -62,7 +62,7 @@ function renderProjects(projectList = projects) {
                     ${project.tags.join(" | ")}
                 </div>
 
-                <a href="${project.link}" target="_blank" class="project-link">
+                <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
                     View Project
                 </a>
             </div>
@@ -89,7 +89,7 @@ filterButtons.forEach(button => {
 
             if (selectedFilter === "HTML/CSS") {
                 return project.tags.includes("HTML") &&
-                       project.tags.includes("CSS");
+                    project.tags.includes("CSS");
             }
 
             return project.tags.includes(selectedFilter);
@@ -124,10 +124,10 @@ async function loadRepos() {
         const repos = await response.json();
 
         // Sort repositories by latest update
-repos.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+        repos.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
 
-// Display repository cards
-reposContainer.innerHTML = repos.map(repo => `
+        // Display repository cards
+        reposContainer.innerHTML = repos.map(repo => `
     <div class="repo-card">
 
         <h3>${repo.name}</h3>
@@ -246,7 +246,7 @@ contactForm.addEventListener("submit", async function (event) {
     if (!isValid) return;
 
     try {
-        const response = await fetch("http://localhost:5000/api/contact", {
+        const response = await fetch("https://ayush-portfolio-backend-5yuy.onrender.com/api/contact", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
